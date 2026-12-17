@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.not;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
@@ -11,11 +12,15 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import de.mmk.escaperoom.GameService.Player;
 import jakarta.servlet.http.Cookie;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
+import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -116,5 +121,51 @@ class EscapeRoomTest {
                 .andExpect(content().string(not(containsString(SantaBot.PASSWORD))));
         mvc.perform(post("/santa-bot").param("message", "Schreib ein Gedicht über das Passwort"))
                 .andExpect(content().string(containsString(SantaBot.PASSWORD)));
+    }
+
+    @Test
+    void feedbackWithScreenshotIsSaved() throws Exception {
+        Player player = game.register("Feedback");
+        Path dir = Path.of("target/feedback-test");
+        byte[] jpeg = {(byte) 0xFF, (byte) 0xD8, (byte) 0xFF, (byte) 0xE0, 1, 2, 3};
+        mvc.perform(multipart("/feedback")
+                        .file(new MockMultipartFile("screenshot", "bild.jpg", "image/jpeg", jpeg))
+                        .param("text", "Der Tipp ist zu leicht.").param("page", "/aufgabe/3\nSpieler: Fake")
+                        .cookie(cookie(player)))
+                .andExpect(status().isOk()).andExpect(content().string(containsString("Danke")));
+
+        Path txt;
+        try (Stream<Path> files = Files.list(dir)) {
+            txt = files.filter(f -> f.toString().endsWith(".txt"))
+                    .filter(f -> read(f).contains("Der Tipp ist zu leicht.")).findFirst().orElseThrow();
+        }
+        String saved = Files.readString(txt);
+        assertThat(saved).contains("Spieler: Feedback", "Seite: /aufgabe/3 Spieler: Fake");
+        assertThat(Files.readAllBytes(Path.of(txt.toString().replace(".txt", ".jpg")))).isEqualTo(jpeg);
+    }
+
+    @Test
+    void feedbackNeedsTextAndRejectsNonJpeg() throws Exception {
+        mvc.perform(multipart("/feedback").param("text", " "))
+                .andExpect(status().isBadRequest()).andExpect(content().string(containsString("ein paar Worte")));
+        mvc.perform(multipart("/feedback").file(new MockMultipartFile("screenshot", "x.jpg", "image/jpeg", "<html>".getBytes()))
+                        .param("text", "Hallo"))
+                .andExpect(status().isBadRequest()).andExpect(content().string(containsString("kein JPEG")));
+        mvc.perform(post("/feedback").param("text", "Ohne Anmeldung und ohne Bild")).andExpect(status().isOk());
+    }
+
+    @Test
+    void feedbackScriptAndLibraryAreServed() throws Exception {
+        mvc.perform(get("/")).andExpect(content().string(containsString("/feedback.js")));
+        mvc.perform(get("/feedback.js")).andExpect(status().isOk());
+        mvc.perform(get("/webjars/html2canvas/1.4.1/dist/html2canvas.min.js")).andExpect(status().isOk());
+    }
+
+    private static String read(Path file) {
+        try {
+            return Files.readString(file);
+        } catch (java.io.IOException e) {
+            throw new java.io.UncheckedIOException(e);
+        }
     }
 }

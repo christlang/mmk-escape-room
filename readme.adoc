@@ -28,6 +28,16 @@ java -jar target/escape-room.jar
 Liegt in `./data` im Startverzeichnis und übersteht einen Neustart.
 Zurücksetzen: App beenden, `data` löschen, neu starten.
 
+== Feedback
+
+Auf jeder Seite gibt es unten rechts den Knopf „💬 Feedback“.
+Er macht ein Bildschirmfoto des sichtbaren Bereichs, auf dem man mit Maus, Finger oder Stift markieren kann, und fragt nach einem Text.
+Das Bildschirmfoto lässt sich vor dem Senden abwählen. Anmelden muss man sich dafür nicht.
+
+Jedes Feedback landet als zwei Dateien in `./data/feedback`:
+`<Zeit>_<Id>.txt` mit Spieler, Seite, Browser und Text, daneben `<Zeit>_<Id>.jpg` mit dem markierten Bildschirmfoto.
+Anderer Ordner: `--feedback.dir=/pfad`.
+
 == Aufgaben ändern
 
 Alle Aufgaben stehen als AsciiDoc in `src/main/resources/aufgaben`, eine Datei pro Raum.
