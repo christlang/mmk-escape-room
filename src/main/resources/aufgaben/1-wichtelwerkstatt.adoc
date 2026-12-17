@@ -1,0 +1,114 @@
+= 🔨 Wichtelwerkstatt
+:toc:
+:thema: Usability und Interaktionsprinzipien
+:ziffer: 2
+
+== Wichtel Willi packt ein
+
+Typ:: Zuordnung
+Schwierigkeit:: leicht
+
+Welches Maß der Gebrauchstauglichkeit steckt in welcher Beobachtung?
+
+=== Antworten
+
+* Willi bekommt das Geschenk vollständig und richtig verpackt. → Effektivität
+* Willi braucht dafür nur noch 2 statt 20 Minuten. → Effizienz
+* Willi summt dabei und will das Tool nie wieder hergeben. → Zufriedenstellung
+
+=== Tipp
+
+Ziel erreicht? Mit welchem Aufwand? Mit welchem Gefühl?
+
+=== Erklärung
+
+Effektivität fragt, ob das Ziel erreicht wird. Effizienz setzt das Ergebnis ins Verhältnis zum Aufwand. Zufriedenstellung beschreibt das Erleben der Nutzer.
+
+== Minus 30 Grad
+
+Typ:: Auswahl
+Schwierigkeit:: leicht
+
+Santa bedient sein Tablet nachts im Schneesturm. Zu welchem Teil des Nutzungskontexts gehören Dunkelheit, Kälte und Wind?
+
+=== Antworten
+
+* [x] Umgebung
+* [ ] Arbeitsaufgabe
+* [ ] Benutzer
+* [ ] Ressourcen
+
+=== Tipp
+
+Es geht nicht um Santa selbst und nicht um sein Tablet.
+
+=== Erklärung
+
+Der Nutzungskontext umfasst Benutzer, Aufgaben, Ressourcen und Umgebung. Dasselbe Tablet kann im Büro gebrauchstauglich sein und im Schneesturm nicht.
+
+== Software aus der Hölle
+
+Typ:: Zuordnung
+Schwierigkeit:: mittel
+
+Um welches Interaktionsprinzip geht es jeweils? Es kann eingehalten oder verletzt sein.
+
+=== Antworten
+
+* Das Lupen-Symbol öffnet den Kalender statt der Suche. → Erwartungskonformität
+* Gelöschte Wunschzettel lassen sich per „Rückgängig“ zurückholen. → Robustheit gegen Benutzungsfehler
+* Santa kann die Routenplanung jederzeit pausieren und später fortsetzen. → Steuerbarkeit
+* Wer ein Etikett druckt, muss vorher seine Schuhgröße angeben. → Aufgabenangemessenheit
+
+=== Tipp
+
+Frag dich: Geht es um Gewohnheit, um Fehler, um Kontrolle oder um unnötige Schritte?
+
+=== Erklärung
+
+Ein Symbol soll tun, was man erwartet. Fehler sollen verzeihlich sein. Der Nutzer bestimmt Tempo und Ablauf. Und die Schuhgröße hat mit der Aufgabe nichts zu tun.
+
+== Das verschlossene Regal
+
+Typ:: Text
+Schwierigkeit:: leicht
+
+Das Zahlenschloss zeigt: „DIN EN ISO 9241-___“. Welche Nummer hat der Teil mit den Interaktionsprinzipien?
+
+=== Antworten
+
+* 110
+* 9241-110
+
+=== Tipp
+
+Teil 11 ist die Gebrauchstauglichkeit, Teil 210 der menschzentrierte Entwurf. Gesucht ist eine Zahl dazwischen.
+
+=== Erklärung
+
+ISO 9241-110 beschreibt die sieben Interaktionsprinzipien, von Aufgabenangemessenheit bis Benutzerbindung.
+
+== Das Schild am Ausgang
+
+Typ:: Mehrfachauswahl
+Schwierigkeit:: schwer
+
+Welche dieser Begriffe sind Grundsätze der Informationsdarstellung nach ISO 9241-112? Wähle alle aus.
+
+=== Antworten
+
+* [x] Ablenkungsfreiheit
+* [x] Entdeckbarkeit
+* [x] Kompaktheit
+* [x] Konsistenz
+* [ ] Erlernbarkeit
+* [ ] Festlichkeit
+* [ ] Steuerbarkeit
+
+=== Tipp
+
+Vier stimmen. Zwei der falschen gehören zu den Interaktionsprinzipien, einer zu Weihnachten.
+
+=== Erklärung
+
+Dazu kommen noch Unterscheidbarkeit und eindeutige Interpretierbarkeit. Steuerbarkeit und Erlernbarkeit stehen in Teil 110.

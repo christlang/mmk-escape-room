@@ -1,0 +1,113 @@
+= 🛷 Santas Cockpit
+:toc:
+:thema: UI-Elemente, Typografie und Barrierefreiheit
+:ziffer: 2
+
+== Das unbeschriftete Schaltpult
+
+Typ:: Text
+Schwierigkeit:: mittel
+Grafik:: panel
+
+Santas Cockpit hat keine Beschriftungen. Finde die vier Buchstaben und setze sie zum Lösungswort zusammen.
+
+=== Antworten
+
+* HUPE
+
+=== Tipp
+
+Jeder Buchstabe nennt seine Position. Es hilft nur, alle Knöpfe zu drücken.
+
+=== Erklärung
+
+Das ist Mystery Meat Navigation: Erst nach dem Klick weiß man, was ein Element tut. Beschriftungen hätten dir die Sucherei erspart.
+
+== Das Bestellformular
+
+Typ:: Zuordnung
+Schwierigkeit:: leicht
+
+Welches UI-Element passt am besten?
+
+=== Antworten
+
+* Genau eine von drei Geschenkverpackungen wählen, alle sichtbar. → Radio-Button
+* Beliebig viele Extras dazubuchen: Schleife, Karte, Glitzer. → Checkbox
+* Die Lautstärke der Schlittenglocken stufenlos einstellen. → Slider
+* Ein Lieferland aus einer langen Liste wählen, platzsparend. → Dropdown
+
+=== Tipp
+
+Eins, viele, stufenlos oder platzsparend?
+
+=== Erklärung
+
+Radio-Buttons schließen sich gegenseitig aus, Checkboxen nicht. Slider passen zu ungefähren Werten, Dropdowns sparen bei langen Listen Platz.
+
+== Schrift im Schnee
+
+Typ:: Text
+Schwierigkeit:: mittel
+Grafik:: contrast
+
+Schieb den Regler, bis du den Text gut lesen kannst. Welches Kontrastverhältnis verlangt die WCAG (Stufe AA) mindestens für normalen Text?
+
+=== Antworten
+
+* 1:4,5
+* 4,5
+* 4,5 zu 1
+* 4,5:1
+
+=== Tipp
+
+Für große Schrift reicht 3:1. Für normale Schrift ist es etwas mehr, mit einer Nachkommastelle.
+
+=== Erklärung
+
+Normaler Text braucht mindestens 4,5:1, großer Text 3:1. Hellgrau auf Weiß sieht modern aus, fällt aber meistens durch.
+
+== Route wird berechnet
+
+Typ:: Auswahl
+Schwierigkeit:: leicht
+
+Die Routenplanung dauert etwa 6 Sekunden. Welche Anzeige passt nach der Faustregel aus der Vorlesung?
+
+=== Antworten
+
+* [x] Ein Fortschrittsbalken, der zeigt, wie weit die Berechnung ist
+* [ ] Ein Hintergrundprozess mit Benachrichtigung am Ende
+* [ ] Gar keine Anzeige
+* [ ] Nur ein Spinner ohne Angabe zum Fortschritt
+
+=== Tipp
+
+Zwischen 3 und 10 Sekunden wollen Nutzer wissen, wie lange es noch dauert.
+
+=== Erklärung
+
+Unter 1 Sekunde: nichts. 1–3 Sekunden: unbestimmter Indikator. 3–10 Sekunden: bestimmter Indikator. Über 10 Sekunden: Hintergrundprozess.
+
+== Weihnachten für alle
+
+Typ:: Zuordnung
+Schwierigkeit:: mittel
+
+Welches WCAG-Prinzip ist jeweils gemeint?
+
+=== Antworten
+
+* Das Bild vom Teddybär hat einen Alternativtext. → Wahrnehmbarkeit
+* Die ganze Bestellung klappt auch nur mit der Tastatur. → Bedienbarkeit
+* Die Fehlermeldung erklärt in einfachen Worten, was zu tun ist. → Verständlichkeit
+* Sauberes HTML funktioniert in Browsern und mit Screenreadern. → Robustheit
+
+=== Tipp
+
+Kann ich es erkennen? Bedienen? Verstehen? Läuft es überall?
+
+=== Erklärung
+
+Wahrnehmbar, bedienbar, verständlich, robust: Auf diesen vier Prinzipien bauen alle WCAG-Kriterien auf.

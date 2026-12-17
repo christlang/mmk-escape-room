@@ -1,0 +1,117 @@
+= 🧪 Testlabor
+:toc:
+:thema: Prototypen und Evaluation
+:ziffer: 2
+
+== Der Wichtel in der Maschine
+
+Typ:: Text
+Schwierigkeit:: mittel
+
+Testpersonen chatten mit einer „KI-Geschenkeberatung“. In Wahrheit tippt nebenan ein Wichtel die Antworten. Wie heißt diese Prototyping-Methode?
+
+=== Antworten
+
+* Der Zauberer von Oz
+* The Wizard of Oz
+* Wizard of Oz
+* Wizard of Oz Methode
+* Wizard of Oz Prototyp
+* Wizard of Oz Prototyping
+* Zauberer von Oz
+
+=== Tipp
+
+Sie ist nach einem Film benannt, in dem hinter dem Vorhang nur ein Mensch steht.
+
+=== Erklärung
+
+Beim Wizard of Oz simuliert ein Mensch das System. So lässt sich eine Idee testen, bevor sie programmiert ist. Der Schachtürke funktionierte genauso.
+
+== Wie viele Wichtel?
+
+Typ:: Text
+Schwierigkeit:: leicht
+
+Wie viele Testpersonen pro Runde empfiehlt Jakob Nielsen für einen qualitativen Usability-Test?
+
+=== Antworten
+
+* 5
+* 5 Personen
+* 5 Testpersonen
+* fünf
+
+=== Tipp
+
+Krug empfiehlt 3. Nielsen will etwas mehr, aber weniger als 10.
+
+=== Erklärung
+
+5 Personen finden rund 85 % der Probleme. Besser sind mehrere kleine Runden mit Verbesserungen dazwischen als ein großer Test.
+
+== Glühwein-Alarm
+
+Typ:: Auswahl
+Schwierigkeit:: mittel
+
+Die Statistik zeigt: Je mehr Glühwein verkauft wird, desto mehr Menschen rutschen auf Eis aus. Was lässt sich allein daraus schließen?
+
+=== Antworten
+
+* [x] Beides hängt zusammen, die Ursache ist damit aber nicht geklärt.
+* [ ] Die Stürze sind die Ursache für den Glühweinverkauf.
+* [ ] Glühwein ist die Ursache für die Stürze.
+* [ ] Zwischen beidem besteht sicher kein ursächlicher Zusammenhang.
+
+=== Tipp
+
+Was könnte beides gleichzeitig steigen lassen?
+
+=== Erklärung
+
+Das ist eine Korrelation. Kälte könnte beides erklären, Glühwein könnte trotzdem mitwirken. Für Kausalität braucht es mehr, zum Beispiel die Bradford-Hill-Kriterien.
+
+== Die Testaufgabe
+
+Typ:: Auswahl
+Schwierigkeit:: mittel
+
+Du testest die Merkliste im Spielzeug-Shop. Welche Aufgabe gibst du der Testperson?
+
+=== Antworten
+
+* [x] „Der Holzzug gefällt dir, du willst ihn aber erst später kaufen. Was machst du?“
+* [ ] „Findest du nicht auch, dass unsere Merkliste sehr praktisch ist?“
+* [ ] „Klicke oben rechts auf das Herz, um den Holzzug zu merken.“
+* [ ] „Schau dich einfach mal ein bisschen um.“
+
+=== Tipp
+
+Die Aufgabe hat ein klares Ende und verrät den Weg nicht.
+
+=== Erklärung
+
+Ein gutes Szenario nennt das Ziel, nicht die Lösung. Das Herz zu verraten, testet nichts mehr. Die zweite Frage ist suggestiv, die dritte hat kein Ende.
+
+== Die heimgekehrten Schlitten
+
+Typ:: Auswahl
+Schwierigkeit:: schwer
+
+Alle zurückgekehrten Schlitten haben Schäden an Kufen und Sitzbank, keiner an der Lenkung. Viele Schlitten kamen nie zurück. Was sollten die Wichtel zuerst verstärken?
+
+=== Antworten
+
+* [x] Die Lenkung
+* [ ] Die Kufen
+* [ ] Die Sitzbank
+* [ ] Kufen und Sitzbank gleichermaßen
+
+=== Tipp
+
+Welche Schlitten fehlen in den Daten?
+
+=== Erklärung
+
+Das ist der Survivorship-Bias. Schlitten mit Schäden an Kufen und Sitzbank schaffen es nach Hause. Wer an der Lenkung getroffen wird, fehlt vermutlich in der Statistik.

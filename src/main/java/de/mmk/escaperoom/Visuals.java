@@ -2,7 +2,7 @@ package de.mmk.escaperoom;
 
 import java.util.List;
 
-/** Daten der grafischen Rätsel. Lösungen, die davon abhängen, werden im TaskCatalog daraus berechnet. */
+/** Daten der grafischen Rätsel. Lösungen, die davon abhängen, stehen als Platzhalter in den Aufgaben-Dateien. */
 public final class Visuals {
 
     public static final List<String> DIGITS = List.of(

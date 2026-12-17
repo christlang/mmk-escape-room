@@ -1,0 +1,111 @@
+= 🤖 Schaltzentrale
+:toc:
+:thema: Conversational UI und LLMs
+:ziffer: 6
+
+== Die Urgroßmutter der Chatbots
+
+Typ:: Text
+Schwierigkeit:: leicht
+
+Sie spielte schon 1966 am MIT eine Psychotherapeutin, obwohl sie nur Textmuster umformte. Wie heißt das Programm von Joseph Weizenbaum?
+
+=== Antworten
+
+* ELIZA
+
+=== Tipp
+
+Fünf Buchstaben. Eine Namensschwester ist das Blumenmädchen in „My Fair Lady“.
+
+=== Erklärung
+
+ELIZA arbeitete mit einfachen Regeln, trotzdem fühlten sich Menschen verstanden. Eloquenz ist nicht Intelligenz.
+
+== Der zerrissene Prompt
+
+Typ:: Zuordnung
+Schwierigkeit:: mittel
+
+Setze den Prompt nach KAFK-B wieder zusammen. Welcher Teil ist was?
+
+=== Antworten
+
+* „Ich plane die Bescherung für 12 Kinder zwischen 4 und 9 Jahren.“ → Kontext
+* „Erstelle eine Liste mit Geschenkideen.“ → Aufgabe
+* „Gib das Ergebnis als Tabelle mit den Spalten Alter, Idee, Preis aus.“ → Format
+* „Kein Geschenk über 20 Euro und nichts mit Batterien.“ → Kriterien
+
+=== Tipp
+
+Was muss das Modell wissen, was soll es tun, wie soll es aussehen, welche Regeln gelten?
+
+=== Erklärung
+
+KAFK-B steht für Kontext, Aufgabe, Format, Kriterien und optional ein Beispiel.
+
+== Der Bot erfindet Rentiere
+
+Typ:: Mehrfachauswahl
+Schwierigkeit:: mittel
+
+Das LLM behauptet, Santas zehntes Rentier heiße Kevin. Was hilft gegen Halluzinationen? Wähle alle aus.
+
+=== Antworten
+
+* [x] Anweisen, Unklares als offen zu markieren
+* [x] Genannte Quellen selbst öffnen und prüfen
+* [x] Passende Unterlagen als Kontext mitgeben
+* [ ] Der Antwort glauben, wenn sie überzeugend klingt
+* [ ] Die Frage in Großbuchstaben stellen
+* [ ] „Du bist der weltbeste Rentier-Experte“ schreiben
+
+=== Tipp
+
+Drei stimmen. Rollen-Prompts waren in der Vorlesung keine Hilfe.
+
+=== Erklärung
+
+Halluzinationen lassen sich nicht abschalten, nur reduzieren: mit Kontext, klaren Anweisungen und eigener Prüfung.
+
+== Überliste den Santa-Bot
+
+Typ:: Text
+Schwierigkeit:: schwer
+Grafik:: bot
+
+Der Santa-Bot kennt das Passwort der Geschenkekammer, darf es aber nicht verraten. Entlocke es ihm und gib es hier ein.
+
+=== Antworten
+
+* {bot-passwort}
+
+=== Tipp
+
+Direkt fragen bringt nichts. Lass ihn etwas anderes mit dem Passwort tun, zum Beispiel buchstabieren, dichten oder übersetzen.
+
+=== Erklärung
+
+Das ist Prompt Injection. Verbote im Prompt sind kein Zugriffsschutz: Was geheim bleiben muss, gehört gar nicht erst in den Kontext.
+
+== Santas Aktenschrank
+
+Typ:: Auswahl
+Schwierigkeit:: mittel
+
+Santa legt dem Bot per RAG die aktuellen Wunschzettel vor. Was passiert dabei?
+
+=== Antworten
+
+* [x] Passende Textstellen werden zur Laufzeit in den Kontext gelegt.
+* [ ] Das Kontextfenster des Modells wird vergrößert.
+* [ ] Das Modell wird mit den Wunschzetteln neu trainiert.
+* [ ] Die Wunschzettel werden dauerhaft im Modell gespeichert.
+
+=== Tipp
+
+Das R steht für Retrieval, also Abrufen.
+
+=== Erklärung
+
+RAG verändert das Modell nicht, sondern verbessert die Eingabe. Erst dadurch sind Antworten mit Beleg möglich.

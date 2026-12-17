@@ -1,0 +1,115 @@
+= 🦌 Rentierstall
+:toc:
+:thema: Ideen, Personas und Entwurf
+:ziffer: 1
+
+== Rudolfs schlechte Idee
+
+Typ:: Auswahl
+Schwierigkeit:: leicht
+
+Im Workshop fragt Rudolf: „Wie schaffen wir es, dass garantiert kein einziges Geschenk ankommt?“ Welche Methode nutzt er?
+
+=== Antworten
+
+* [x] Umkehrmethode
+* [ ] Event-Storming
+* [ ] Kombinationsmethode
+* [ ] Produktvision
+
+=== Tipp
+
+Er stellt das eigentliche Ziel auf den Kopf.
+
+=== Erklärung
+
+Bei der Umkehrmethode sucht man nach Wegen zum Gegenteil und dreht die Antworten dann um. Das löst Denkblockaden.
+
+== Oma Erna, 78
+
+Typ:: Auswahl
+Schwierigkeit:: leicht
+
+Das Team hängt ein Poster von „Oma Erna, 78, bestellt Geschenke am Tablet“ auf. Was macht Erna zu einer guten Persona?
+
+=== Antworten
+
+* [x] Sie ist erfunden, beruht aber auf Erkenntnissen über echte Nutzer.
+* [ ] Sie beschreibt die Chefin, die das Projekt bezahlt.
+* [ ] Sie ist eine echte Kundin, deren Daten eins zu eins übernommen wurden.
+* [ ] Sie vereint die Wünsche aller denkbaren Nutzer in einer Person.
+
+=== Tipp
+
+Personas sind Stellvertreter für eine Nutzergruppe.
+
+=== Erklärung
+
+Eine Persona ist fiktiv, stützt sich aber auf Recherche, etwa Interviews und Beobachtungen. Wer das Projekt bezahlt, ist ein Stakeholder.
+
+== Chaos im Stall
+
+Typ:: Zuordnung
+Schwierigkeit:: mittel
+
+Das Event-Storming zur Geschenkelieferung ist durcheinandergeraten. Bringe die Schritte in die Reihenfolge aus der Vorlesung.
+
+=== Antworten
+
+* Events sammeln → 1
+* Eindeutige Begriffe finden → 2
+* Events in zeitliche Reihenfolge bringen → 3
+* Pivotal Events markieren → 4
+
+=== Tipp
+
+Erst sammeln, dann klären, dann sortieren.
+
+=== Erklärung
+
+Wichtige Wendepunkte, die Pivotal Events, erkennt man erst, wenn die Events benannt und sortiert sind.
+
+== Der teure Lebkuchen
+
+Typ:: Text
+Schwierigkeit:: mittel
+
+Ein Fehler kostet in der Analyse 1 Lebkuchen. Die Phasen sind: Analyse → Entwurf → Umsetzung → Betrieb. Wie viele Lebkuchen kostet er im Betrieb, wenn die 10er-Regel gilt?
+
+=== Antworten
+
+* 1.000
+* 1.000 Lebkuchen
+* 1000
+* 1000 Lebkuchen
+* tausend
+
+=== Tipp
+
+Mit jeder Phase kostet der Fehler zehnmal so viel. Von Analyse bis Betrieb sind es drei Schritte.
+
+=== Erklärung
+
+1 → 10 → 100 → 1000. Deshalb lohnt es sich, früh mit Nutzern zu sprechen und früh zu testen.
+
+== Die richtige Karte
+
+Typ:: Zuordnung
+Schwierigkeit:: mittel
+
+Welches Werkzeug passt zu welchem Ziel?
+
+=== Antworten
+
+* Verstehen, was eine Nutzerin denkt, sieht, hört, sagt und tut. → Empathy Map
+* Alle Phasen mit Gefühlskurve zeigen, schon vor dem ersten Kontakt. → Customer Journey Map
+* Eine Nutzungssituation als kurze Bildergeschichte erzählen. → Storyboard
+* Klären, wer Einfluss und Interesse am Projekt hat. → Stakeholder-Map
+
+=== Tipp
+
+Die Namen verraten viel: Einfühlung, Reise, Geschichte, Beteiligte.
+
+=== Erklärung
+
+Die Customer Journey Map beginnt vor der ersten Nutzung und endet nicht nach ihr. Das Storyboard zeigt dagegen eine einzelne Geschichte mit Problem und Lösung.

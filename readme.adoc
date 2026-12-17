@@ -30,4 +30,51 @@ Zurücksetzen: App beenden, `data` löschen, neu starten.
 
 == Aufgaben ändern
 
-Texte, Lösungen und Tipps stehen in `TaskCatalog.java`, der Santa-Bot in `SantaBot.java`.
+Alle Aufgaben stehen als AsciiDoc in `src/main/resources/aufgaben`, eine Datei pro Raum.
+Die Zahl am Anfang des Dateinamens ist die Raumnummer (`1-wichtelwerkstatt.adoc`).
+Aufgaben werden in der Reihenfolge der Dateien durchnummeriert.
+Nach einer Änderung neu bauen (`mvn package`).
+Fehler im Format fallen beim Start mit Datei- und Aufgabennamen auf.
+
+[source,asciidoc]
+----
+= 🔨 Wichtelwerkstatt
+:toc:
+:thema: Usability und Interaktionsprinzipien
+:ziffer: 2
+
+== Titel der Aufgabe
+
+Typ:: Auswahl
+Schwierigkeit:: leicht
+Grafik:: closure
+
+Fragetext.
+
+=== Antworten
+
+* [x] richtige Antwort
+* [ ] falsche Antwort
+
+=== Tipp
+
+Erscheint nach dem ersten Fehlversuch.
+
+=== Erklärung
+
+Erscheint nach der richtigen Antwort.
+----
+
+* *Typ*: Auswahl, Mehrfachauswahl, Text oder Zuordnung
+* *Schwierigkeit*: leicht, mittel oder schwer
+* *Grafik* (optional): Name des Fragments in `visuals.html`
+
+Antworten je nach Typ:
+
+* *Auswahl*: genau ein `* [x]`, beliebig viele `* [ ]`
+* *Mehrfachauswahl*: mindestens ein `* [x]`
+* *Text*: jede akzeptierte Schreibweise als `* …`. Groß-/Kleinschreibung, Leerzeichen und Bindestriche werden ignoriert.
+* *Zuordnung*: `* Aussage → Lösung`
+
+Berechnete Lösungen stehen als Platzhalter: `{anzahl-dreien}` (aus `Visuals.java`) und `{bot-passwort}` (aus `SantaBot.java`).
+Der Santa-Bot selbst steht in `SantaBot.java`.

@@ -1,0 +1,114 @@
+= 🌲 Lichterwald
+:toc:
+:thema: Wahrnehmung und Gestaltgesetze
+:ziffer: 4
+
+== Rudolfs Nase
+
+Typ:: Text
+Schwierigkeit:: leicht
+Grafik:: digits
+
+Wie viele Dreien sind im Schnee versteckt? Versuch es erst ohne Rudolf und schalte dann seine Nase ein.
+
+=== Antworten
+
+* {anzahl-dreien}
+
+=== Tipp
+
+Mit eingeschalteter Nase leuchten alle Dreien rot.
+
+=== Erklärung
+
+Ohne Farbe musst du Zeichen für Zeichen suchen. Mit Farbe springen die Dreien sofort heraus: Farbe wird präattentiv wahrgenommen.
+
+== Der Sternenbaum
+
+Typ:: Text
+Schwierigkeit:: leicht
+Grafik:: stars
+
+Zwischen den Kugeln hängen Sterne. Welche Zahl bilden sie?
+
+=== Antworten
+
+* 47
+
+=== Tipp
+
+Geh einen Schritt zurück oder kneif die Augen zusammen. Es ist eine zweistellige Zahl.
+
+=== Erklärung
+
+Gleiche Elemente nehmen wir als zusammengehörig wahr: das Gesetz der Ähnlichkeit. Deshalb wird aus einzelnen Sternen eine Zahl.
+
+== Santas Online-Shop
+
+Typ:: Zuordnung
+Schwierigkeit:: mittel
+
+Welches Gestaltgesetz wirkt hier jeweils?
+
+=== Antworten
+
+* Die Beschriftung steht dicht über dem passenden Eingabefeld. → Nähe
+* Bild, Preis und Button liegen zusammen in einem Kasten mit Rahmen. → Gemeinsame Region
+* Alle Links im Text sind blau und unterstrichen. → Ähnlichkeit
+* Alle Menüpunkte fahren gleichzeitig von links herein. → Gemeinsames Schicksal
+
+=== Tipp
+
+Achte auf Abstand, Rahmen, Aussehen und Bewegung.
+
+=== Erklärung
+
+Nähe wirkt über Abstand, gemeinsame Region über Flächen und Rahmen, Ähnlichkeit über das Aussehen, gemeinsames Schicksal über gemeinsame Bewegung.
+
+== Der angeknabberte Keks
+
+Typ:: Auswahl
+Schwierigkeit:: leicht
+Grafik:: closure
+
+Die Linie ist mehrfach unterbrochen, trotzdem siehst du einen Stern. Welches Gestaltgesetz steckt dahinter?
+
+=== Antworten
+
+* [x] Geschlossenheit
+* [ ] Gemeinsame Region
+* [ ] Gemeinsames Schicksal
+* [ ] Nähe
+
+=== Tipp
+
+Dein Gehirn ergänzt die fehlenden Stücke.
+
+=== Erklärung
+
+Nach dem Gesetz der Geschlossenheit ergänzen wir Lücken zu einer vollständigen Form. Viele Logos und Icons nutzen das.
+
+== Auf einen Blick
+
+Typ:: Mehrfachauswahl
+Schwierigkeit:: mittel
+
+Welche Eigenschaften nehmen wir präattentiv wahr, also ohne bewusstes Suchen? Wähle alle aus.
+
+=== Antworten
+
+* [x] Ausrichtung
+* [x] Bewegung
+* [x] Farbe
+* [x] Form
+* [ ] Bedeutung eines Satzes
+* [ ] Ergebnis einer Rechnung
+* [ ] Rechtschreibfehler
+
+=== Tipp
+
+Für die falschen Antworten musst du lesen oder nachdenken.
+
+=== Erklärung
+
+Farbe, Form, Ausrichtung und Bewegung fallen sofort auf. Deshalb eignen sie sich für Warnungen und deshalb nerven blinkende Banner.
