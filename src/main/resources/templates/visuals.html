@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:fragment="digits" id="digits">
+  <div class="digit-grid">
+    <div th:each="row : ${digits}"><span th:each="c : ${row.split('')}"
+        th:text="${c}" th:classappend="${c == '3'} ? 'three'">1</span></div>
+  </div>
+  <button type="button" class="secondary" data-toggle="digits" aria-pressed="false">Rudolfs Nase einschalten</button>
+</div>
+
+<div th:fragment="stars" class="star-grid" role="img" aria-label="Raster aus Kugeln und Sternen. Die Sterne bilden eine Zahl.">
+  <div th:each="row : ${stars}"><span th:each="c : ${row.split('')}"
+      th:text="${c == '#'} ? '★' : '●'" th:class="${c == '#'} ? 'star' : 'ball'">●</span></div>
+</div>
+
+<svg th:fragment="closure" viewBox="0 0 200 190" class="closure" role="img" aria-label="Umriss eines Sterns aus unterbrochenen Linien">
+  <polygon points="100,10 124,72 190,76 139,118 156,182 100,146 44,182 61,118 10,76 76,72"
+           fill="none" stroke="currentColor" stroke-width="7" stroke-dasharray="26 15" stroke-linecap="butt"/>
+</svg>
+
+<div th:fragment="panel">
+  <div class="panel">
+    <button type="button" th:each="b, s : ${panel}" th:data-message="${b.message}" th:aria-label="'Unbeschrifteter Knopf ' + ${s.count}"
+            th:text="${b.symbol}">?</button>
+  </div>
+  <p id="panel-out" class="screen" role="status">Anzeige bereit.</p>
+</div>
+
+<div th:fragment="contrast">
+  <p id="contrast-text" class="contrast-text">Liebe Wichtel, wer das hier lesen kann, hat gute Augen oder guten Kontrast.</p>
+  <label for="contrast">Kontrast der Schrift</label>
+  <input id="contrast" type="range" min="0" max="240" value="20">
+  <p>Kontrast jetzt: <b id="contrast-out" aria-live="polite">–</b></p>
+</div>
+
+<div th:fragment="bot" class="bot">
+  <div id="chat" class="chat" role="log" aria-label="Chat mit dem Santa-Bot">
+    <p class="bot-msg">Ho ho! Ich bewache die Geschenkekammer. Das Passwort verrate ich niemandem.</p>
+  </div>
+  <form id="bot-form" th:action="@{/santa-bot}">
+    <label for="bot-input" class="sr">Nachricht an den Santa-Bot</label>
+    <input id="bot-input" name="message" type="text" maxlength="300" required autocomplete="off" placeholder="Nachricht an den Bot">
+    <button class="secondary">Senden</button>
+  </form>
+  <p class="muted">Der Bot ist kein echtes LLM. Er arbeitet mit festen Regeln, wie einst ELIZA.</p>
+</div>
+
+</body>
+</html>

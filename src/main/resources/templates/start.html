@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Start')}"></head>
+<body>
+<main class="start">
+  <p class="big" aria-hidden="true">🛷</p>
+  <h1>Rettet Weihnachten!</h1>
+  <p class="lead">Am Nordpol sind alle Systeme ausgefallen, der Schlitten startet nicht.
+    Löst 30 Aufgaben in 6 Räumen. Jeder Raum verrät eine Ziffer des Startcodes.</p>
+  <form class="card" method="post" th:action="@{/anmelden}">
+    <label for="name">Wie heißt du?</label>
+    <input id="name" name="name" type="text" required minlength="2" maxlength="24" autocomplete="nickname" autofocus
+           th:value="${name}" th:attr="aria-describedby=${error != null} ? 'name-error' : 'name-info'"
+           th:attrappend="aria-invalid=${error != null} ? 'true'">
+    <p id="name-error" class="error" role="alert" th:if="${error != null}" th:text="${error}"></p>
+    <p id="name-info" class="muted">Der Name erscheint auf der Rangliste am Beamer. Ein Spitzname reicht.</p>
+    <button class="primary">Mitspielen</button>
+  </form>
+  <p><a th:href="@{/rangliste}">Zur Rangliste</a></p>
+</main>
+</body>
+</html>

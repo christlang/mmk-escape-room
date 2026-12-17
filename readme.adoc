@@ -1,0 +1,33 @@
+= Rettet Weihnachten! – MMK-Escape-Room
+
+30 Aufgaben in 6 Räumen, Anmeldung nur mit Namen, Live-Rangliste für den Beamer.
+Spring Boot 4.2, Thymeleaf, H2. Braucht Java 21 oder neuer.
+
+== Starten
+
+[source,bash]
+----
+mvn package
+java -jar target/escape-room.jar
+----
+
+* Eigene IP anzeigen: `hostname -I`
+* Studierende öffnen `http://<IP>:8080`
+* Beamer: `http://<IP>:8080/rangliste`. Mit der IP öffnen, nicht mit localhost, denn die Seite zeigt diese Adresse als Mitspiel-Link an.
+* Anderer Port: `java -jar target/escape-room.jar --server.port=80`
+
+== Punkte
+
+* Leicht 10, mittel 20, schwer 30, zusammen maximal 510
+* Jeder Fehlversuch kostet 20 % der Punkte, mindestens 20 % bleiben
+* Nach dem ersten Fehlversuch erscheint ein Tipp
+* Bei Gleichstand liegt vorn, wer die Punkte früher hatte
+
+== Spielstand
+
+Liegt in `./data` im Startverzeichnis und übersteht einen Neustart.
+Zurücksetzen: App beenden, `data` löschen, neu starten.
+
+== Aufgaben ändern
+
+Texte, Lösungen und Tipps stehen in `TaskCatalog.java`, der Santa-Bot in `SantaBot.java`.

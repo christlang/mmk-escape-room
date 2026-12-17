@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${title} + ' – Rettet Weihnachten!'">Rettet Weihnachten!</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛷</text></svg>">
+  <link rel="stylesheet" th:href="@{/style.css}">
+  <script defer th:src="@{/app.js}"></script>
+</head>
+<body>
+<header class="bar" th:fragment="bar">
+  <a class="brand" th:href="@{/}">🛷 Rettet Weihnachten!</a>
+  <nav>
+    <a th:href="@{/rangliste}">Rangliste</a>
+    <span th:if="${player != null}" class="me"><span th:text="${player.name}">Name</span> · <b th:text="${score} + ' P.'">0 P.</b></span>
+  </nav>
+</header>
+</body>
+</html>

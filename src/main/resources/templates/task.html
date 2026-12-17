@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head(${task.title})}"></head>
+<body>
+<header th:replace="~{layout :: bar}"></header>
+<main class="narrow">
+  <p><a th:href="@{/raeume}">← Alle Räume</a></p>
+  <article class="card">
+    <p class="muted" th:text="${roomView.room.icon} + ' ' + ${roomView.room.name} + ' · Aufgabe ' + ${task.id} + ' von 30'"></p>
+    <h1 th:text="${task.title}">Titel</h1>
+    <p class="question" th:text="${task.question}">Frage</p>
+
+    <div th:if="${task.visual != null}" class="visual">
+      <th:block th:replace="~{visuals :: ${task.visual}}"></th:block>
+    </div>
+
+    <div th:if="${progress.solved}" class="result ok" role="status">
+      <h2 th:text="'Richtig! +' + ${progress.points} + ' Punkte'">Richtig!</h2>
+      <p th:text="${task.explanation}"></p>
+      <p th:if="${roomView.open}" class="unlocked">Raum geschafft! Deine Ziffer: <b th:text="${roomView.room.digit}">2</b></p>
+      <a class="button primary" th:if="${next != null}" th:href="@{/aufgabe/{id}(id=${next})}">Nächste Aufgabe</a>
+      <a class="button primary" th:if="${next == null}" th:href="@{/raeume}">Schlitten starten</a>
+    </div>
+
+    <form th:unless="${progress.solved}" method="post" th:action="@{/aufgabe/{id}(id=${task.id})}" th:with="old=${given ?: {}}">
+      <div th:if="${wrong}" class="result no" role="alert">
+        <b>Noch nicht richtig.</b> <span th:text="${notice}"></span>
+      </div>
+      <div th:if="${notice != null and wrong == null}" class="result no" role="alert" th:text="${notice}"></div>
+      <p th:if="${progress.wrong > 0}" class="hint"><b>Tipp:</b> <span th:text="${task.hint}"></span></p>
+
+      <fieldset th:if="${task.type.name() == 'CHOICE' or task.type.name() == 'MULTI'}">
+        <legend class="sr">Antworten</legend>
+        <label class="option" th:each="o : ${options}">
+          <input th:type="${task.type.name() == 'CHOICE'} ? 'radio' : 'checkbox'" name="answer" th:value="${o}"
+                 th:checked="${#lists.contains(old, o)}" th:required="${task.type.name() == 'CHOICE'}">
+          <span th:text="${o}">Option</span>
+        </label>
+      </fieldset>
+
+      <div th:if="${task.type.name() == 'TEXT'}" class="field">
+        <label for="answer">Deine Antwort</label>
+        <input id="answer" name="answer" type="text" required maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false"
+               th:value="${#lists.isEmpty(old)} ? '' : ${old[0]}">
+      </div>
+
+      <div th:if="${task.type.name() == 'ASSIGN'}">
+        <div class="field" th:each="item, s : ${items}" th:with="chosen=${s.index < #lists.size(old)} ? ${old[s.index]} : ''">
+          <label th:for="'a' + ${s.index}" th:text="${item}">Aussage</label>
+          <select th:id="'a' + ${s.index}" name="answer" required>
+            <option value="">Bitte wählen</option>
+            <option th:each="o : ${options}" th:value="${o}" th:text="${o}" th:selected="${o == chosen}"></option>
+          </select>
+        </div>
+      </div>
+
+      <button class="primary">Antwort prüfen</button>
+      <p class="muted" th:text="'Jetzt möglich: ' + ${possible} + ' von ' + ${task.points} + ' Punkten. Jeder Fehlversuch kostet Punkte, ein Tipp erscheint nach dem ersten.'"></p>
+      <p th:if="${next != null}"><a th:href="@{/aufgabe/{id}(id=${next})}">Erst mal überspringen</a></p>
+    </form>
+  </article>
+</main>
+</body>
+</html>

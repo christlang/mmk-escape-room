@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Räume')}"></head>
+<body>
+<header th:replace="~{layout :: bar}"></header>
+<main>
+  <section class="code" th:classappend="${finished} ? 'done'">
+    <h1 th:text="${finished} ? 'Der Schlitten fliegt! 🎄' : 'Startcode des Schlittens'">Startcode</h1>
+    <p class="digits">
+      <span th:each="r : ${rooms}" th:text="${r.open} ? ${r.room.digit} : '?'"
+            th:classappend="${r.open} ? 'on'">?</span>
+    </p>
+    <p th:text="${finished} ? 'Alle 30 Aufgaben gelöst. Frohe Weihnachten!' : 'Löse alle 5 Aufgaben eines Raums, dann bekommst du seine Ziffer. Die Reihenfolge ist egal.'"></p>
+  </section>
+  <div class="rooms">
+    <section class="card" th:each="r : ${rooms}">
+      <h2><span aria-hidden="true" th:text="${r.room.icon}"></span> <span th:text="${r.room.name}">Raum</span></h2>
+      <p class="muted"><span th:text="${r.room.topic}"></span> · <span th:text="${r.solved} + ' von ' + ${#lists.size(r.tasks)} + ' gelöst'"></span></p>
+      <ol class="tasks">
+        <li th:each="t : ${r.tasks}">
+          <a th:href="@{/aufgabe/{id}(id=${t.task.id})}" th:classappend="${t.solved} ? 'solved'">
+            <span th:text="${t.task.id} + '. ' + ${t.task.title}">Titel</span>
+            <span class="pts" th:text="${t.solved} ? '✓ ' + ${t.points} + ' P.' : ${t.points} + ' P.'">10 P.</span>
+          </a>
+        </li>
+      </ol>
+    </section>
+  </div>
+</main>
+</body>
+</html>

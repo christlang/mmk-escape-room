@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Rangliste')}"></head>
+<body>
+<header th:replace="~{layout :: bar}"></header>
+<main>
+  <h1>Rangliste</h1>
+  <p class="join">Mitspielen: <b th:text="${joinUrl}">http://…</b></p>
+  <div id="ranking" th:data-url="@{/rangliste/tabelle}">
+    <table th:fragment="table" class="ranking">
+      <thead><tr><th scope="col">Platz</th><th scope="col">Name</th><th scope="col">Gelöst</th><th scope="col">Punkte</th></tr></thead>
+      <tbody>
+        <tr th:each="r, s : ${ranking}" th:classappend="${player != null and player.id == r.playerId} ? 'mine'">
+          <td th:text="${s.count}">1</td>
+          <td th:text="${r.name}">Name</td>
+          <td th:text="${r.solved} + '/' + ${total}">0/30</td>
+          <td><b th:text="${r.points}">0</b></td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(ranking)}" class="empty"><td colspan="4">Noch niemand da. Wer macht den Anfang?</td></tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+</body>
+</html>
