@@ -5,7 +5,19 @@
 <header th:replace="~{layout :: bar}"></header>
 <main>
   <h1>Rangliste</h1>
-  <p class="join">Mitspielen: <b th:text="${joinUrl}">http://…</b></p>
+  <div class="ranking-layout">
+  <aside class="join">
+    <section th:if="${wlan != null}" class="qr-box">
+      <h2>1. WLAN</h2>
+      <div class="qr"><img th:src="@{/wlan.png}" alt="QR-Code für das WLAN"></div>
+      <p>Netz: <b th:text="${wlan.name}">wlan</b><br>Passwort: <b th:text="${wlan.password}">geheim</b></p>
+    </section>
+    <section class="qr-box">
+      <h2 th:text="${wlan != null} ? '2. Mitspielen' : 'Mitspielen'">Mitspielen</h2>
+      <div class="qr" th:utext="${joinQr}"></div>
+      <p><b th:text="${joinUrl}">http://…</b></p>
+    </section>
+  </aside>
   <div id="ranking" th:data-url="@{/rangliste/tabelle}">
     <table th:fragment="table" class="ranking">
       <thead><tr><th scope="col">Platz</th><th scope="col">Name</th><th scope="col">Gelöst</th><th scope="col">Punkte</th></tr></thead>
@@ -19,6 +31,7 @@
         <tr th:if="${#lists.isEmpty(ranking)}" class="empty"><td colspan="4">Noch niemand da. Wer macht den Anfang?</td></tr>
       </tbody>
     </table>
+  </div>
   </div>
 </main>
 </body>

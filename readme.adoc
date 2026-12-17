@@ -16,6 +16,32 @@ java -jar target/escape-room.jar
 * Beamer: `http://<IP>:8080/rangliste`. Mit der IP öffnen, nicht mit localhost, denn die Seite zeigt diese Adresse als Mitspiel-Link an.
 * Anderer Port: `java -jar target/escape-room.jar --server.port=80`
 
+=== WLAN auf der Rangliste
+
+Den QR-Code des WLANs als `config/qrcode_wlan_NAME_PASSWORT.png` neben das Jar legen (Ordner relativ zum Startverzeichnis, änderbar mit `--wlan.dir=...`).
+Netzname und Passwort liest die Rangliste aus dem Dateinamen, das Passwort beginnt nach dem letzten Unterstrich.
+Ohne Datei zeigt die Rangliste keinen WLAN-Kasten.
+
+=== Zugriff über den Hotspot (Fedora)
+
+Läuft das Spiel über einen NetworkManager-Hotspot, liegt dieser in der firewalld-Zone `nm-shared`.
+Dort ist nur DHCP, DNS und SSH erlaubt, Port 8080 wird abgewiesen.
+Freigeben (bleibt auch nach einem Neustart):
+
+[source,bash]
+----
+sudo firewall-cmd --zone=nm-shared --add-port=8080/tcp --permanent && sudo firewall-cmd --reload
+----
+
+Nach dem Spiel wieder schließen:
+
+[source,bash]
+----
+sudo firewall-cmd --zone=nm-shared --remove-port=8080/tcp --permanent && sudo firewall-cmd --reload
+----
+
+Bei einem anderen Port (`--server.port`) diesen statt `8080` angeben.
+
 == Punkte
 
 * Leicht 10, mittel 20, schwer 30, zusammen maximal 510

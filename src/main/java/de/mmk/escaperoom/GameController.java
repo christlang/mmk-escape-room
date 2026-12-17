@@ -8,7 +8,10 @@ import java.time.Duration;
 import java.util.List;
 import java.util.Map;
 import org.springframework.http.HttpHeaders;
+import org.springframework.core.io.FileSystemResource;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.http.ResponseCookie;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -32,11 +35,13 @@ public class GameController {
     private final GameService game;
     private final TaskCatalog catalog;
     private final SantaBot bot;
+    private final Wlan wlan;
 
-    public GameController(GameService game, TaskCatalog catalog, SantaBot bot) {
+    public GameController(GameService game, TaskCatalog catalog, SantaBot bot, Wlan wlan) {
         this.game = game;
         this.catalog = catalog;
         this.bot = bot;
+        this.wlan = wlan;
     }
 
     public record TaskView(Task task, boolean solved, int points) {
@@ -133,9 +138,20 @@ public class GameController {
         if (player != null) {
             addPlayer(model, player);
         }
-        model.addAttribute("joinUrl", ServletUriComponentsBuilder.fromCurrentContextPath().toUriString());
+        String joinUrl = ServletUriComponentsBuilder.fromCurrentContextPath().toUriString();
+        model.addAttribute("joinUrl", joinUrl);
+        model.addAttribute("joinQr", QrCode.svg(joinUrl));
+        model.addAttribute("wlan", wlan.access().orElse(null));
         addRanking(model);
         return "ranking";
+    }
+
+    /** QR-Code des WLANs aus dem config-Verzeichnis. */
+    @GetMapping("/wlan.png")
+    ResponseEntity<FileSystemResource> wlanImage() {
+        return wlan.access()
+                .map(a -> ResponseEntity.ok().contentType(MediaType.IMAGE_PNG).body(new FileSystemResource(a.image())))
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
     }
 
     /** Nur die Tabelle, zum Nachladen. */

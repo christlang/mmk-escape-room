@@ -163,6 +163,20 @@ class EscapeRoomTest {
         mvc.perform(get("/rangliste")).andExpect(content().string(containsString("data-feedback=\"aus\"")));
     }
 
+    @Test
+    void rankingShowsQrCodeForJoinUrl() throws Exception {
+        mvc.perform(get("/rangliste")).andExpect(content().string(containsString("aria-label=\"QR-Code zur Spieladresse\"")));
+    }
+
+    @Test
+    void rankingShowsWlanFromQrFileName() throws Exception {
+        mvc.perform(get("/rangliste"))
+                .andExpect(content().string(containsString("<b>cl-hka</b>")))
+                .andExpect(content().string(containsString("<b>12345678</b>")))
+                .andExpect(content().string(containsString("src=\"/wlan.png\"")));
+        mvc.perform(get("/wlan.png")).andExpect(status().isOk());
+    }
+
     private static String read(Path file) {
         try {
             return Files.readString(file);
