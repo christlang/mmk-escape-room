@@ -159,6 +159,8 @@ class EscapeRoomTest {
         mvc.perform(get("/")).andExpect(content().string(containsString("/feedback.js")));
         mvc.perform(get("/feedback.js")).andExpect(status().isOk());
         mvc.perform(get("/webjars/html2canvas/1.4.1/dist/html2canvas.min.js")).andExpect(status().isOk());
+        // Auf dem Beamer stört der Knopf
+        mvc.perform(get("/rangliste")).andExpect(content().string(containsString("data-feedback=\"aus\"")));
     }
 
     private static String read(Path file) {

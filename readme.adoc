@@ -32,7 +32,11 @@ Zurücksetzen: App beenden, `data` löschen, neu starten.
 
 Auf jeder Seite gibt es unten rechts den Knopf „💬 Feedback“.
 Er macht ein Bildschirmfoto des sichtbaren Bereichs, auf dem man mit Maus, Finger oder Stift markieren kann, und fragt nach einem Text.
+Zum genauen Markieren lässt sich das Bild zoomen: mit zwei Fingern, mit dem Mausrad oder mit + und −.
+Verschieben geht mit zwei Fingern, mit der mittleren Maustaste oder über „✋ Verschieben“.
+Gesendet wird immer das ganze Bild.
 Das Bildschirmfoto lässt sich vor dem Senden abwählen. Anmelden muss man sich dafür nicht.
+Auf der Rangliste fehlt der Knopf, damit er auf dem Beamer nicht stört (`data-feedback="aus"` am `body`).
 
 Jedes Feedback landet als zwei Dateien in `./data/feedback`:
 `<Zeit>_<Id>.txt` mit Spieler, Seite, Browser und Text, daneben `<Zeit>_<Id>.jpg` mit dem markierten Bildschirmfoto.
