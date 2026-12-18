@@ -25,22 +25,22 @@ Ohne Datei zeigt die Rangliste keinen WLAN-Kasten.
 === Zugriff über den Hotspot (Fedora)
 
 Läuft das Spiel über einen NetworkManager-Hotspot, liegt dieser in der firewalld-Zone `nm-shared`.
-Dort ist nur DHCP, DNS und SSH erlaubt, Port 8080 wird abgewiesen.
+Dort ist nur DHCP, DNS und SSH erlaubt, Port 8080 (HTTP) und 8443 (HTTPS) werden abgewiesen.
 Freigeben (bleibt auch nach einem Neustart):
 
 [source,bash]
 ----
-sudo firewall-cmd --zone=nm-shared --add-port=8080/tcp --permanent && sudo firewall-cmd --reload
+sudo firewall-cmd --zone=nm-shared --add-port=8080/tcp --add-port=8443/tcp --permanent && sudo firewall-cmd --reload
 ----
 
 Nach dem Spiel wieder schließen:
 
 [source,bash]
 ----
-sudo firewall-cmd --zone=nm-shared --remove-port=8080/tcp --permanent && sudo firewall-cmd --reload
+sudo firewall-cmd --zone=nm-shared --remove-port=8080/tcp --remove-port=8443/tcp --permanent && sudo firewall-cmd --reload
 ----
 
-Bei einem anderen Port (`--server.port`) diesen statt `8080` angeben.
+Bei einem anderen Port (`--server.port`) diesen statt `8080` bzw. `8443` angeben.
 
 == Punkte
 
